@@ -43,7 +43,10 @@
     padding: 32px 20px;
     display: flex;
     flex-direction: column;
+    flex-shrink: 0;
 }
+
+
 
 .sidebar-brand {
     margin-bottom: 40px;
@@ -53,6 +56,7 @@
     font-size: 26px;
     font-weight: 800;
     color: var(--brand-primary);
+    display: block;
 }
 
 .sidebar-navigation {
@@ -63,6 +67,7 @@
 }
 
 .nav-item {
+    width: 100%;
     height: 46px;
     display: flex;
     align-items: center;
@@ -82,9 +87,13 @@
     background: linear-gradient(90deg, #D9FFFF, #F0FDFA);
     color: var(--brand-primary);
     font-weight: 600;
+    box-shadow: inset 3px 0 0 var(--brand-primary);
 }
 
 .sidebar-footer {
+    margin-top: auto;
+    padding-top: 24px;
+    border-top: 1px solid var(--border);
     display: flex;
     flex-direction: column;
     gap: 10px;
@@ -103,4 +112,13 @@
 
 .nav-button:hover {
     background: #F1F5F9;
+}
+
+body.dark .sidebar {
+    background: var(--surface);
+}
+
+body.dark .nav-item:hover,
+body.dark .nav-button:hover {
+    background: var(--surface-soft);
 }
