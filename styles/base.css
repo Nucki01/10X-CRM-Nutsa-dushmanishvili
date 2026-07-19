@@ -1,0 +1,133 @@
+/* Base Styles and Theme Variables */
+
+/* =========================
+   RESET
+========================= */
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+
+html {
+    scroll-behavior: smooth;
+}
+
+
+body {
+
+    margin:0;
+
+    font-family:
+    "Inter",
+    "SF Pro Display",
+    "Segoe UI",
+    Arial,
+    sans-serif;
+
+    background:
+    linear-gradient(
+        135deg,
+        #00d0d4,
+        rgb(168, 243, 238)
+    );
+
+    color:var(--text-main);
+    transition:.3s ease;
+}
+
+
+button,
+input,
+select {
+    font-family:inherit;
+}
+
+a {
+    text-decoration:none;
+    color:inherit;
+}
+
+
+
+/* =========================================================
+   COLORS
+========================================================= */
+:root {
+
+    /* brands */
+    --brand-primary:#0F8B8D;
+    --brand-secondary:#00BFA6;
+    --brand-dark:#075E60;
+
+
+    /* backgrounds */
+    --page-bg:#007C7E;
+    --surface:#FFFFFF;
+    --surface-soft:#F8FAFC;
+
+    /* text */
+    --text-main:#172033;
+    --text-secondary:#64748B;
+    --text-muted:#94A3B8;
+
+
+    /* border */
+    --border:#E5E7EB;
+
+    /* stat */
+    --success:#10B981;
+    --warning:#F59E0B;
+    --danger:#EF4444;
+    --info:#0284C7;
+
+
+    --radius-sm:10px;
+    --radius-md:16px;
+    --radius-lg:24px;
+
+
+    --shadow-card: 0 8px 30px rgba(15,23,42,.06);
+
+    --shadow-soft: 0 3px 12px rgba(15,23,42,.05);
+
+}
+
+
+/* =========================================================
+   DARK THEME
+========================================================= */
+
+body.dark {
+
+    --surface:#111827;
+    --surface-soft:#1F2937;
+    --text-main:#F9FAFB;
+    --text-secondary:#94A3B8;
+    --border:#374151;
+    background: linear-gradient(
+         135deg,
+        #1a3c44,
+        #26606a,
+        #3d8d91
+    );
+}
+
+.avatar { 
+    width:48px; 
+    height:48px; 
+    display:grid; 
+    place-items:center; 
+    border-radius:50%; 
+    background:#D9FFFF; 
+    color:var(--brand-primary); 
+    font-weight:800; 
+}
+
+body.dark .sidebar,body.dark .modal-content,body.dark input,body.dark select { 
+    background:var(--surface); 
+    color:var(--text-main); 
+}
+
