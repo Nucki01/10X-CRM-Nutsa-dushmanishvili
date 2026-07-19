@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>10X CRM - Dashboard</title>
+        <link rel="stylesheet" href="styles/main.css">
+        
+</head>
+
+
+<body class="app-page">
+    <div class="app-layout">
+        <aside id="sidebar" class="sidebar"></aside>
+
+        <main class="main-content">
+            <header class="page-header">
+                <div>
+                    <p class="eyebrow">Overview</p>
+                    <h1>Dashboard</h1>
+                </div>
+                <time id="liveClock"></time>
+            </header>
+
+            <section class="welcome-card card">
+                <h2 id="welcomeMessage">Welcome back!</h2>
+                <p>Here is what is happening with your client pipeline.</p>
+            </section>
+
+            <section class="stats-grid" aria-label="CRM statistics">
+                <article class="stat-card">
+                    <h3>Total Clients</h3>
+                    <strong id="totalClients">0</strong>
+                </article>
+                <article class="stat-card">
+                    <h3>Active Deals</h3>
+                    <strong id="activeDeals">0</strong>
+                </article>
+                <article class="stat-card">
+                    <h3>Won Revenue</h3>
+                    <strong id="wonRevenue">$0</strong>
+                </article>
+                <article class="stat-card">
+                    <h3>New This Week</h3>
+                    <strong id="newClients">0</strong>
+                </article>
+            </section>
+
+            <section class="dashboard-grid">
+                <article class="card">
+                    <h2>Pipeline Overview</h2>
+                    <div id="pipelineContainer"></div>
+                </article>
+                <article class="card">
+                    <h2>Recent Clients</h2>
+                    <div id="recentClientsList"></div>
+                    <a class="text-link" href="clients.html">View all clients →</a>
+                </article>
+            </section>
+        </main>
+    </div>
+
+    <div id="toastContainer" class="toast-container"></div>
+
+</body>
+</html>
