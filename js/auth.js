@@ -49,3 +49,29 @@ function logout() {
     removeSession();
     window.location.href = "index.html";
 }
+
+// Connects shared authentication controls after the page loads
+document.addEventListener(
+    "DOMContentLoaded",
+    initializeAuthenticationControls
+);
+
+// Connects the sidebar logout button when one exists
+function initializeAuthenticationControls() {
+    const logoutButton =
+        document.getElementById("logoutButton");
+
+    if (logoutButton === null) {
+        return;
+    }
+
+    logoutButton.addEventListener(
+        "click",
+        handleLogoutClick
+    );
+}
+
+// Logs the user out when the sidebar button is clicked
+function handleLogoutClick() {
+    logout();
+}
