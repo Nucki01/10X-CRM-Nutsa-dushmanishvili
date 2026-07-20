@@ -19,3 +19,29 @@ async function fetchClientUsers() {
 
     return data.users;
 }
+
+// Converts a DummyJSON user into the CRM client structure
+function convertUserToClient(user) {
+    const dealValue =
+        Math.floor(Math.random() * 20 + 1) * 500;
+
+    return {
+        id: user.id,
+        name: user.firstName + " " + user.lastName,
+        email: String(user.email).toLowerCase(),
+        phone: user.phone,
+        company: user.company.name,
+        image: user.image,
+        status: "Lead",
+        dealValue: dealValue,
+        notes: [],
+        createdAt: new Date().toISOString()
+    };
+}
+
+// Converts every API user into a CRM client
+function convertUsersToClients(users) {
+    return users.map(function (user) {
+        return convertUserToClient(user);
+    });
+}
