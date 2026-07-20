@@ -51,3 +51,67 @@ function validateLoginForm(emailInput, passwordInput) {
 
     return formIsValid;
 }
+
+// Starts the login page after the HTML has loaded
+document.addEventListener(
+    "DOMContentLoaded",
+    initializeLoginPage
+);
+
+// Connects the login form to its submit handler
+function initializeLoginPage() {
+    const loginForm = document.getElementById("loginForm");
+
+    if (loginForm === null) {
+        return;
+    }
+
+    loginForm.addEventListener(
+        "submit",
+        handleLoginSubmit
+    );
+}
+
+// Validates the credentials and logs in the matching user
+function handleLoginSubmit(event) {
+    event.preventDefault();
+
+    clearLoginErrors();
+
+    const emailInput =
+        document.getElementById("loginEmail");
+
+    const passwordInput =
+        document.getElementById("loginPassword");
+
+    const formIsValid = validateLoginForm(
+        emailInput,
+        passwordInput
+    );
+
+    if (!formIsValid) {
+        return;
+    }
+
+    const email = emailInput.value.trim();
+    const password = passwordInput.value;
+
+    const user = findUserByCredentials(
+        email,
+        password
+    );
+
+    if (user === null) {
+        showLoginError(
+            passwordInput,
+            "loginPasswordError",
+            "Invalid email or password"
+        );
+
+        return;
+    }
+
+    createUserSession(user);
+
+    window.location.href = "dashboard.html";
+}
