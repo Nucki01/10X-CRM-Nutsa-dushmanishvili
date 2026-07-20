@@ -10,6 +10,14 @@ document.addEventListener(
 
 // Loads the client collection for the current browser
 async function initializeClientsPage() {
+    const searchInput =
+    document.getElementById("clientSearch");
+
+    searchInput.addEventListener(
+        "input",
+    handleClientSearch
+);
+
     if (hasStoredClients()) {
     clients = getClients();
     renderClients(clients);
@@ -20,7 +28,7 @@ async function initializeClientsPage() {
         const apiUsers = await fetchClientUsers();
 
         clients = convertUsersToClients(apiUsers);
-        
+
         saveClients(clients);
         renderClients(clients);
     } catch (error) {
@@ -112,4 +120,39 @@ function renderClients(clientList) {
 
         container.appendChild(card);
     });
+}
+
+// Returns clients matching the current search text
+function getSearchedClients() {
+    const searchInput =
+        document.getElementById("clientSearch");
+
+    const searchText =
+        searchInput.value.trim().toLowerCase();
+
+    if (searchText === "") {
+        return clients;
+    }
+
+    return clients.filter(function (client) {
+        const searchableValues = [
+            client.name,
+            client.email,
+            client.phone,
+            client.company
+        ];
+
+        return searchableValues.some(function (value) {
+            return String(value)
+                .toLowerCase()
+                .includes(searchText);
+        });
+    });
+}
+
+// Updates the cards whenever the search value changes
+function handleClientSearch() {
+    const matchingClients = getSearchedClients();
+
+    renderClients(matchingClients);
 }
