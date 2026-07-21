@@ -115,6 +115,29 @@ function renderClients(clientList) {
 
     container.replaceChildren();
 
+    if (clientList.length === 0) {
+    const emptyState =
+        document.createElement("div");
+
+    emptyState.className = "clients-state";
+
+    const title =
+        document.createElement("h2");
+
+    title.textContent = "No clients found.";
+
+    const message =
+        document.createElement("p");
+
+    message.textContent =
+        "Try changing your search or filter.";
+
+    emptyState.append(title, message);
+    container.appendChild(emptyState);
+
+    return;
+}
+
     clientList.forEach(function (client) {
         const card = createClientCard(client);
 
