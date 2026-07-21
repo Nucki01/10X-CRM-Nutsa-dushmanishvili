@@ -191,6 +191,31 @@ function validateClientForm() {
     return formIsValid;
 }
 
+// Displays a temporary notification message
+function showClientToast(message, type) {
+    const toastContainer =
+        document.getElementById("toastContainer");
+
+    const toast =
+        document.createElement("div");
+
+    toast.className =
+        "toast toast-" + type;
+
+    toast.textContent = message;
+
+    toast.setAttribute(
+        "role",
+        "status"
+    );
+
+    toastContainer.appendChild(toast);
+
+    setTimeout(function () {
+        toast.remove();
+    }, 3000);
+}
+
 
 // Loads the client collection for the current browser
 async function initializeClientsPage() {
