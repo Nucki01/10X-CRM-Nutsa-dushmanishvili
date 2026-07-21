@@ -45,3 +45,26 @@ function convertUsersToClients(users) {
         return convertUserToClient(user);
     });
 }
+
+
+// Sends a new client to the DummyJSON API
+async function createClientOnApi(clientData) {
+    const response = await fetch(
+        CLIENTS_API_URL + "/add",
+        {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify(clientData)
+        }
+    );
+
+    if (!response.ok) {
+        throw new Error(
+            "Could not add the client. Please try again."
+        );
+    }
+
+    return response.json();
+}
