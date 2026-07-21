@@ -44,12 +44,14 @@ async function initializeClientsPage() {
         refreshVisibleClients
     );
 
+    const sortSelect =
+    document.getElementById("clientSort");
+
+    sortSelect.addEventListener("change",refreshVisibleClients);
+
     const filterChips = document.getElementById("filterChips");
 
-    filterChips.addEventListener(
-        "click",
-        handleStatusFilterClick
-);
+    filterChips.addEventListener("click", handleStatusFilterClick);
 
     if (hasStoredClients()) {
     clients = getClients();
@@ -143,27 +145,22 @@ function createClientCard(client) {
 
 // Displays a supplied client array
 function renderClients(clientList) {
-    const container =
-        document.getElementById("clientsContainer");
+    const container = document.getElementById("clientsContainer");
 
     container.replaceChildren();
 
     if (clientList.length === 0) {
-    const emptyState =
-        document.createElement("div");
+    const emptyState = document.createElement("div");
 
     emptyState.className = "clients-state";
 
-    const title =
-        document.createElement("h2");
+    const title = document.createElement("h2");
 
     title.textContent = "No clients found.";
 
-    const message =
-        document.createElement("p");
+    const message = document.createElement("p");
 
-    message.textContent =
-        "Try changing your search or filter.";
+    message.textContent = "Try changing your search or filter.";
 
     emptyState.append(title, message);
     container.appendChild(emptyState);
@@ -178,35 +175,62 @@ function renderClients(clientList) {
     });
 }
 
-// Returns clients matching the current search and status
+// Returns clients matching the current controls
 function getVisibleClients() {
     const searchInput =
         document.getElementById("clientSearch");
 
+    const sortSelect =
+        document.getElementById("clientSort");
+
     const searchText =
         searchInput.value.trim().toLowerCase();
 
-    return clients.filter(function (client) {
-        const searchableValues = [
-            client.name,
-            client.email,
-            client.phone,
-            client.company
-        ];
+    const visibleClients =
+        clients.filter(function (client) {
+            const searchableValues = [
+                client.name,
+                client.email,
+                client.phone,
+                client.company
+            ];
 
-        const matchesSearch =
-            searchableValues.some(function (value) {
-                return String(value)
-                    .toLowerCase()
-                    .includes(searchText);
-            });
+            const matchesSearch =
+                searchableValues.some(function (value) {
+                    return String(value)
+                        .toLowerCase()
+                        .includes(searchText);
+                });
 
-        const matchesStatus =
-            selectedStatus === "All" ||
-            client.status === selectedStatus;
+            const matchesStatus =
+                selectedStatus === "All" ||
+                client.status === selectedStatus;
 
-        return matchesSearch && matchesStatus;
-    });
+            return matchesSearch && matchesStatus;
+        });
+
+    if (sortSelect.value === "name") {
+        visibleClients.sort(function (first, second) {
+            return first.name.localeCompare(second.name);
+        });
+    }
+
+    if (sortSelect.value === "deal-value") {
+        visibleClients.sort(function (first, second) {
+            return second.dealValue - first.dealValue;
+        });
+    }
+
+    if (sortSelect.value === "newest") {
+        visibleClients.sort(function (first, second) {
+            return (
+                new Date(second.createdAt) -
+                new Date(first.createdAt)
+            );
+        });
+    }
+
+    return visibleClients;
 }
 
 // Renders the clients matching all current controls
