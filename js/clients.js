@@ -216,9 +216,101 @@ function showClientToast(message, type) {
     }, 3000);
 }
 
+// Creates a client after the Add Client form is submitted
+async function handleClientFormSubmit(event) {
+    event.preventDefault();
+
+    const formIsValid =
+        validateClientForm();
+
+    if (!formIsValid) {
+        return;
+    }
+
+    const form = event.currentTarget;
+
+    const submitButton =
+        form.querySelector(
+            'button[type="submit"]'
+        );
+
+    const clientData = {
+        name: document
+            .getElementById("clientName")
+            .value.trim(),
+
+        email: document
+            .getElementById("clientEmail")
+            .value.trim()
+            .toLowerCase(),
+
+        phone: document
+            .getElementById("clientPhone")
+            .value.trim(),
+
+        company: document
+            .getElementById("clientCompany")
+            .value.trim(),
+
+        dealValue: Number(
+            document
+                .getElementById("clientDealValue")
+                .value
+        ),
+
+        status: document
+            .getElementById("clientStatus")
+            .value
+    };
+
+    submitButton.disabled = true;
+
+    try {
+        const apiClient =
+            await createClientOnApi(clientData);
+
+        const newClient = {
+            id: apiClient.id || Date.now(),
+            name: clientData.name,
+            email: clientData.email,
+            phone: clientData.phone,
+            company: clientData.company,
+            image: "",
+            status: clientData.status,
+            dealValue: clientData.dealValue,
+            notes: [],
+            createdAt: new Date().toISOString()
+        };
+
+        clients.unshift(newClient);
+
+        saveClients(clients);
+
+        form.reset();
+        closeClientModal();
+        refreshVisibleClients();
+
+        showClientToast(
+            "Client added ✓",
+            "success"
+        );
+    } catch (error) {
+        showClientToast(
+            error.message,
+            "error"
+        );
+    } finally {
+        submitButton.disabled = false;
+    }
+}
+
 
 // Loads the client collection for the current browser
 async function initializeClientsPage() {
+    const clientForm =document.getElementById("clientForm");
+
+    clientForm.addEventListener("submit", handleClientFormSubmit);
+    
     const addClientButton = document.getElementById("addClientButton");
 
     const closeModalButton = document.getElementById("closeModalButton");
