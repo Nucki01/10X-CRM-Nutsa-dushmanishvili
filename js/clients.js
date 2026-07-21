@@ -34,18 +34,179 @@ function handleStatusFilterClick(event) {
     refreshVisibleClients();
 }
 
+// Displays the Add Client modal
+function openClientModal() {
+    const modal =
+        document.getElementById("clientModal");
+
+    modal.classList.remove("hidden");
+
+    document.getElementById("clientName").focus();
+}
+
+// Hides the Add Client modal
+function closeClientModal() {
+    const modal =
+        document.getElementById("clientModal");
+
+    modal.classList.add("hidden");
+}
+
+// Removes all previous Add Client form errors
+function clearClientFormErrors() {
+    const errorElements =
+        document.querySelectorAll(
+            "#clientForm .form-error"
+        );
+
+    const inputElements =
+        document.querySelectorAll(
+            "#clientForm input"
+        );
+
+    errorElements.forEach(function (errorElement) {
+        errorElement.textContent = "";
+    });
+
+    inputElements.forEach(function (inputElement) {
+        inputElement.classList.remove("input-error");
+    });
+}
+
+// Displays an error for one Add Client field
+function showClientFormError(
+    input,
+    errorId,
+    message
+) {
+    input.classList.add("input-error");
+
+    document.getElementById(errorId)
+        .textContent = message;
+}
+
+// Checks the client email format
+function clientEmailIsValid(email) {
+    const emailPattern =
+        /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+    return emailPattern.test(email);
+}
+
+// Checks whether another client uses the email
+function clientEmailAlreadyExists(email) {
+    const normalizedEmail =
+        email.trim().toLowerCase();
+
+    return clients.some(function (client) {
+        return String(client.email)
+            .toLowerCase() === normalizedEmail;
+    });
+}
+
+// Validates all Add Client form fields
+function validateClientForm() {
+    clearClientFormErrors();
+
+    const nameInput = document.getElementById("clientName");
+
+    const emailInput = document.getElementById("clientEmail");
+
+    const phoneInput = document.getElementById("clientPhone");
+
+    const companyInput = document.getElementById("clientCompany");
+
+    const dealValueInput = document.getElementById("clientDealValue");
+
+    const name = nameInput.value.trim();
+    const email = emailInput.value.trim().toLowerCase();
+
+    const phone = phoneInput.value.trim();
+    const company = companyInput.value.trim();
+    const dealValue = Number(dealValueInput.value);
+
+    let formIsValid = true;
+
+    if (name.length < 3) {
+        showClientFormError(
+            nameInput,
+            "clientNameError",
+            "Name must be at least 3 characters"
+        );
+
+        formIsValid = false;
+    }
+
+    if (!clientEmailIsValid(email)) {
+        showClientFormError(
+            emailInput,
+            "clientEmailError",
+            "Please enter a valid email address"
+        );
+
+        formIsValid = false;
+    } else if (clientEmailAlreadyExists(email)) {
+        showClientFormError(
+            emailInput,
+            "clientEmailError",
+            "A client with this email already exists"
+        );
+
+        formIsValid = false;
+    }
+
+    const phoneDigits =
+        phone.replace(/\D/g, "");
+
+    if (phone !== "" && phoneDigits.length < 7) {
+        showClientFormError(
+            phoneInput,
+            "clientPhoneError",
+            "Phone number looks too short"
+        );
+
+        formIsValid = false;
+    }
+
+    if (company === "") {
+        showClientFormError(
+            companyInput,
+            "clientCompanyError",
+            "Company is required"
+        );
+
+        formIsValid = false;
+    }
+
+    if (dealValue <= 0) {
+        showClientFormError(
+            dealValueInput,
+            "clientDealValueError",
+            "Deal value must be a positive number"
+        );
+
+        formIsValid = false;
+    }
+
+    return formIsValid;
+}
+
+
 // Loads the client collection for the current browser
 async function initializeClientsPage() {
-    const searchInput =
-    document.getElementById("clientSearch");
+    const addClientButton = document.getElementById("addClientButton");
 
-    searchInput.addEventListener(
-        "input",
-        refreshVisibleClients
-    );
+    const closeModalButton = document.getElementById("closeModalButton");
 
-    const sortSelect =
-    document.getElementById("clientSort");
+    addClientButton.addEventListener("click", openClientModal);
+
+    closeModalButton.addEventListener( "click", closeClientModal);
+
+    const searchInput = document.getElementById("clientSearch");
+
+    searchInput.addEventListener( "input", refreshVisibleClients);
+
+    const sortSelect = document.getElementById("clientSort");
 
     sortSelect.addEventListener("change",refreshVisibleClients);
 
