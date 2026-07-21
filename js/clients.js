@@ -2,11 +2,37 @@
 
 let clients = [];
 
+let selectedStatus = "All";
+
 // Starts the Clients page after the HTML is ready
 document.addEventListener(
     "DOMContentLoaded",
     initializeClientsPage
 );
+
+// Selects a status chip and refreshes the client list
+function handleStatusFilterClick(event) {
+    const selectedChip =
+        event.target.closest("[data-status]");
+
+    if (selectedChip === null) {
+        return;
+    }
+
+    selectedStatus = selectedChip.dataset.status;
+
+    const allChips =
+        document.querySelectorAll(".filter-chip");
+
+    allChips.forEach(function (chip) {
+        chip.classList.toggle(
+            "active",
+            chip === selectedChip
+        );
+    });
+
+    refreshVisibleClients();
+}
 
 // Loads the client collection for the current browser
 async function initializeClientsPage() {
@@ -15,7 +41,14 @@ async function initializeClientsPage() {
 
     searchInput.addEventListener(
         "input",
-    handleClientSearch
+        refreshVisibleClients
+    );
+
+    const filterChips = document.getElementById("filterChips");
+
+    filterChips.addEventListener(
+        "click",
+        handleStatusFilterClick
 );
 
     if (hasStoredClients()) {
@@ -145,17 +178,13 @@ function renderClients(clientList) {
     });
 }
 
-// Returns clients matching the current search text
-function getSearchedClients() {
+// Returns clients matching the current search and status
+function getVisibleClients() {
     const searchInput =
         document.getElementById("clientSearch");
 
     const searchText =
         searchInput.value.trim().toLowerCase();
-
-    if (searchText === "") {
-        return clients;
-    }
 
     return clients.filter(function (client) {
         const searchableValues = [
@@ -165,17 +194,24 @@ function getSearchedClients() {
             client.company
         ];
 
-        return searchableValues.some(function (value) {
-            return String(value)
-                .toLowerCase()
-                .includes(searchText);
-        });
+        const matchesSearch =
+            searchableValues.some(function (value) {
+                return String(value)
+                    .toLowerCase()
+                    .includes(searchText);
+            });
+
+        const matchesStatus =
+            selectedStatus === "All" ||
+            client.status === selectedStatus;
+
+        return matchesSearch && matchesStatus;
     });
 }
 
-// Updates the cards whenever the search value changes
-function handleClientSearch() {
-    const matchingClients = getSearchedClients();
+// Renders the clients matching all current controls
+function refreshVisibleClients() {
+    const visibleClients = getVisibleClients();
 
-    renderClients(matchingClients);
+    renderClients(visibleClients);
 }
