@@ -68,3 +68,22 @@ async function createClientOnApi(clientData) {
 
     return response.json();
 }
+
+// Requests deletion of a client from DummyJSON
+async function deleteClientOnApi(clientId) {
+    const response = await fetch(
+        CLIENTS_API_URL + "/" +
+            encodeURIComponent(clientId),
+        {
+            method: "DELETE"
+        }
+    );
+
+    if (!response.ok) {
+        throw new Error(
+            "Could not delete the client. Please try again."
+        );
+    }
+
+    return response.json();
+}
