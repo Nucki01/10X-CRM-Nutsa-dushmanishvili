@@ -304,6 +304,39 @@ async function handleClientFormSubmit(event) {
     }
 }
 
+// Deletes a client after user confirmation
+async function handleDeleteClient(client) {
+    const deletionWasConfirmed =
+        window.confirm(
+            "Delete this client? This cannot be undone."
+        );
+
+    if (!deletionWasConfirmed) {
+        return;
+    }
+
+    try {
+        await deleteClientOnApi(client.id);
+
+        clients = clients.filter(function (savedClient) {
+            return savedClient.id !== client.id;
+        });
+
+        saveClients(clients);
+        refreshVisibleClients();
+
+        showClientToast(
+            "Client deleted",
+            "success"
+        );
+    } catch (error) {
+        showClientToast(
+            error.message,
+            "error"
+        );
+    }
+}
+
 
 // Loads the client collection for the current browser
 async function initializeClientsPage() {
@@ -406,8 +439,21 @@ function createClientCard(client) {
 
     const dealValue = document.createElement("strong");
     dealValue.className = "client-deal-value";
-    dealValue.textContent =
-        formatDealValue(client.dealValue);
+    dealValue.textContent = formatDealValue(client.dealValue);
+
+    const deleteButton =
+    document.createElement("button");
+
+    deleteButton.type = "button";
+    deleteButton.className = "btn btn-danger delete-client";
+
+    deleteButton.textContent = "Delete";
+
+    deleteButton.addEventListener("click",
+        function () {
+            handleDeleteClient(client);
+        }
+    );
 
     card.append(
         avatar,
@@ -415,7 +461,8 @@ function createClientCard(client) {
         company,
         email,
         status,
-        dealValue
+        dealValue,
+        deleteButton
     );
 
     return card;
