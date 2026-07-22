@@ -1,6 +1,7 @@
 /* Clients page */
 
 let clients = [];
+let selectedClientId = null;
 
 let selectedStatus = "All";
 
@@ -337,6 +338,59 @@ async function handleDeleteClient(client) {
     }
 }
 
+// Displays one client's complete information
+function openClientDetails(client) {
+    selectedClientId = client.id;
+
+    document.getElementById(
+        "detailsAvatar"
+    ).textContent = getClientInitials(client.name);
+
+    document.getElementById(
+        "detailsName"
+    ).textContent = client.name;
+
+    document.getElementById(
+        "detailsCompany"
+    ).textContent = client.company || "No company";
+
+    document.getElementById(
+        "detailsPhone"
+    ).textContent = client.phone || "—";
+
+    document.getElementById(
+        "detailsEmail"
+    ).textContent = client.email;
+
+    document.getElementById(
+        "detailsStatus"
+    ).textContent = client.status;
+
+    document.getElementById(
+        "detailsDealValue"
+    ).textContent = formatDealValue(client.dealValue);
+
+    document.getElementById(
+        "detailsCreatedAt"
+    ).textContent =
+        new Date(
+            client.createdAt
+        ).toLocaleDateString();
+
+    document.getElementById(
+        "clientDetailsModal"
+    ).classList.remove("hidden");
+}
+
+// Closes the client details modal
+function closeClientDetails() {
+    document.getElementById(
+        "clientDetailsModal"
+    ).classList.add("hidden");
+
+    selectedClientId = null;
+}
+
 
 // Loads the client collection for the current browser
 async function initializeClientsPage() {
@@ -363,6 +417,10 @@ async function initializeClientsPage() {
     const filterChips = document.getElementById("filterChips");
 
     filterChips.addEventListener("click", handleStatusFilterClick);
+
+    const closeDetailsButton = document.getElementById("closeDetailsButton");
+
+    closeDetailsButton.addEventListener("click",closeClientDetails);
 
     if (hasStoredClients()) {
     clients = getClients();
@@ -441,6 +499,20 @@ function createClientCard(client) {
     dealValue.className = "client-deal-value";
     dealValue.textContent = formatDealValue(client.dealValue);
 
+    const detailsButton = document.createElement("button");
+
+    detailsButton.type = "button";
+    detailsButton.className ="btn btn-secondary view-client-details";
+
+    detailsButton.textContent = "View details";
+
+    detailsButton.addEventListener(
+        "click",
+        function () {
+            openClientDetails(client);
+        }
+    );
+
     const deleteButton =
     document.createElement("button");
 
@@ -462,6 +534,7 @@ function createClientCard(client) {
         email,
         status,
         dealValue,
+        detailsButton,
         deleteButton
     );
 
