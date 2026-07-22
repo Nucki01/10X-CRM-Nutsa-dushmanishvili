@@ -5,6 +5,13 @@ document.addEventListener("DOMContentLoaded", initializeSignupPage);
 
 // Finds the signup form and connects its submit event
 function initializeSignupPage() {
+    const existingSession = getSession();
+
+    if (existingSession !== null) {
+        window.location.replace("dashboard.html");
+        return;
+    }
+    
     const signupForm = document.getElementById("signupForm");
 
     if (signupForm === null) {

@@ -60,6 +60,12 @@ document.addEventListener(
 
 // Connects the login form to its submit handler
 function initializeLoginPage() {
+    const existingSession = getSession();
+
+    if (existingSession !== null) {
+        window.location.replace("dashboard.html");
+        return;
+    }
     const loginForm = document.getElementById("loginForm");
 
     if (loginForm === null) {
