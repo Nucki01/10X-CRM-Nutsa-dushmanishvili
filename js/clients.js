@@ -479,6 +479,40 @@ function handleClientNoteSubmit(event) {
     );
 }
 
+// Closes a modal when its dark backdrop is clicked
+function handleModalBackdropClick(event) {
+    if (event.target.id === "clientModal") {
+        closeClientModal();
+    }
+
+    if (event.target.id === "clientDetailsModal") {
+        closeClientDetails();
+    }
+}
+
+// Closes the currently open modal with the Escape key
+function handleModalEscapeKey(event) {
+    if (event.key !== "Escape") {
+        return;
+    }
+
+    const clientModal =
+        document.getElementById("clientModal");
+
+    const detailsModal =
+        document.getElementById(
+            "clientDetailsModal"
+        );
+
+    if (!clientModal.classList.contains("hidden")) {
+        closeClientModal();
+    }
+
+    if (!detailsModal.classList.contains("hidden")) {
+        closeClientDetails();
+    }
+}
+
 
 // Loads the client collection for the current browser
 async function initializeClientsPage() {
@@ -513,6 +547,19 @@ async function initializeClientsPage() {
     const closeDetailsButton = document.getElementById("closeDetailsButton");
 
     closeDetailsButton.addEventListener("click",closeClientDetails);
+
+    const clientModal = document.getElementById("clientModal");
+
+    const detailsModal =
+        document.getElementById(
+            "clientDetailsModal"
+        );
+
+    clientModal.addEventListener("click", handleModalBackdropClick );
+
+    detailsModal.addEventListener( "click", handleModalBackdropClick);
+
+    document.addEventListener("keydown", handleModalEscapeKey);
 
     if (hasStoredClients()) {
     clients = getClients();
