@@ -338,6 +338,51 @@ async function handleDeleteClient(client) {
     }
 }
 
+// Displays all notes saved for one client
+function renderClientNotes(client) {
+    const notesList =
+        document.getElementById("clientNotesList");
+
+    notesList.replaceChildren();
+
+    if (client.notes.length === 0) {
+        const emptyMessage =
+            document.createElement("p");
+
+        emptyMessage.className = "empty-state";
+        emptyMessage.textContent =
+            "No notes yet.";
+
+        notesList.appendChild(emptyMessage);
+
+        return;
+    }
+
+    client.notes.forEach(function (note) {
+        const noteElement =
+            document.createElement("article");
+
+        noteElement.className = "client-note";
+
+        const noteText =
+            document.createElement("p");
+
+        noteText.textContent = note.text;
+
+        const noteDate =
+            document.createElement("time");
+
+        noteDate.textContent = note.date;
+
+        noteElement.append(
+            noteText,
+            noteDate
+        );
+
+        notesList.appendChild(noteElement);
+    });
+}
+
 // Displays one client's complete information
 function openClientDetails(client) {
     selectedClientId = client.id;
@@ -377,6 +422,8 @@ function openClientDetails(client) {
             client.createdAt
         ).toLocaleDateString();
 
+    renderClientNotes(client);
+
     document.getElementById(
         "clientDetailsModal"
     ).classList.remove("hidden");
@@ -391,12 +438,57 @@ function closeClientDetails() {
     selectedClientId = null;
 }
 
+// Adds a timestamped note to the selected client
+function handleClientNoteSubmit(event) {
+    event.preventDefault();
+
+    const noteInput =
+        document.getElementById("clientNoteInput");
+
+    const noteText =
+        noteInput.value.trim();
+
+    if (noteText === "") {
+        return;
+    }
+
+    const selectedClient =
+        clients.find(function (client) {
+            return client.id === selectedClientId;
+        });
+
+    if (selectedClient === undefined) {
+        return;
+    }
+
+    const newNote = {
+        text: noteText,
+        date: new Date().toLocaleString()
+    };
+
+    selectedClient.notes.push(newNote);
+
+    saveClients(clients);
+    renderClientNotes(selectedClient);
+
+    noteInput.value = "";
+
+    showClientToast(
+        "Note added",
+        "success"
+    );
+}
+
 
 // Loads the client collection for the current browser
 async function initializeClientsPage() {
     const clientForm =document.getElementById("clientForm");
 
     clientForm.addEventListener("submit", handleClientFormSubmit);
+
+    const clientNoteForm = document.getElementById("clientNoteForm");
+
+    clientNoteForm.addEventListener(  "submit", handleClientNoteSubmit);
     
     const addClientButton = document.getElementById("addClientButton");
 
