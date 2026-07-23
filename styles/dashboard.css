@@ -78,3 +78,67 @@
     solid var(--border); 
 }
 
+.page-header time {
+    color: var(--text-secondary);
+    font-size: 14px;
+}
+
+.pipeline-progress {
+    width: 0;
+    transition: width 400ms ease;
+}
+
+.pipeline-lead {
+    background: #0284c7;
+}
+
+.pipeline-contacted {
+    background: #7e22ce;
+}
+
+.pipeline-won {
+    background: #10b981;
+}
+
+.pipeline-lost {
+    background: #ef4444;
+}
+
+.pipeline-item small {
+    color: var(--text-secondary);
+}
+
+.recent-client-details,
+.recent-client-meta {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.recent-client-details small,
+.recent-client-meta time {
+    color: var(--text-secondary);
+    font-size: 12px;
+}
+
+.recent-client-meta {
+    align-items: flex-end;
+}
+
+.dashboard-grid .text-link {
+    display: inline-block;
+    margin-top: 20px;
+}
+
+@media (max-width: 480px) {
+    .client-row {
+        align-items: flex-start;
+        gap: 16px;
+    }
+
+    .recent-client-meta {
+        flex-shrink: 0;
+    }
+}
+
+
