@@ -87,3 +87,17 @@ async function deleteClientOnApi(clientId) {
 
     return response.json();
 }
+
+// Returns saved clients or loads them from the API
+async function loadClients() {
+    if (hasStoredClients()) {
+        return getClients();
+    }
+
+    const apiUsers = await fetchClientUsers();
+    const loadedClients = convertUsersToClients(apiUsers);
+
+    saveClients(loadedClients);
+
+    return loadedClients;
+}

@@ -568,11 +568,7 @@ async function initializeClientsPage() {
 }
 
     try {
-        const apiUsers = await fetchClientUsers();
-
-        clients = convertUsersToClients(apiUsers);
-
-        saveClients(clients);
+        clients = await loadClients();
         renderClients(clients);
     } catch (error) {
         console.error(error);
