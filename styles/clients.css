@@ -83,10 +83,26 @@
     grid-template-columns:
     repeat(3,1fr);
     gap:20px;
+    
+    max-height: 650px;
+    overflow-y: auto;
+    padding-right: 10px;
+    align-content: start;
 }
 
+.clients-grid::-webkit-scrollbar {
+    width: 8px;
+}
 
+.clients-grid::-webkit-scrollbar-track {
+    background: var(--surface-soft);
+    border-radius: 10px;
+}
 
+.clients-grid::-webkit-scrollbar-thumb {
+    background: var(--brand-primary);
+    border-radius: 10px;
+}
 
 .client-card {
     background:var(--surface);
@@ -294,5 +310,4 @@ body.dark textarea {
 }
 
 @keyframes client-loading { to { transform:rotate(360deg); } }
-
 
