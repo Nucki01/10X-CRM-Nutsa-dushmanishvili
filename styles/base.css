@@ -181,12 +181,12 @@ a {
 ========================================================= */
 
 body.dark {
-    --surface: #111827;
-    --surface-soft: #1f2937;
-    --text-main: #f9fafb;
-    --text-secondary: #94a3b8;
-    --text-muted: #64748b;
-    --border: #374151;
+    --surface: #0d2926;
+    --surface-soft: #153a34;
+    --text-main: #f0fdfa;
+    --text-secondary: #9cc8be;
+    --text-muted: #6f9e94;
+    --border: #28564d;
 
     background-color: #061f25;
 
