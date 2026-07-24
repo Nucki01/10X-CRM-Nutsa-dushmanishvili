@@ -84,7 +84,8 @@
     repeat(3,1fr);
     gap:20px;
     
-    max-height: 650px;
+    max-height: calc(100vh - 260px);
+    min-height: 240px;
     overflow-y: auto;
     padding-right: 10px;
     align-content: start;
@@ -124,16 +125,6 @@
    CLIENT DETAILS MODAL
 ========================================================= */
 
-textarea {
-    width:100%;
-    border:1px solid var(--border);
-    border-radius:14px;
-    padding:12px 14px;
-    background:white;
-    color:var(--text-main);
-    font-family:inherit;
-    resize:vertical;
-}
 
 textarea:focus {
     outline:none;

@@ -25,7 +25,6 @@ html {
     --brand-dark: #075e60;
 
     /* Background colors */
-    --page-bg: #007c7e;
     --surface: #ffffff;
     --surface-soft: #f8fafc;
 
@@ -181,7 +180,7 @@ a {
 ========================================================= */
 
 body.dark {
-    --surface: #0d2926;
+    --surface: #184440;
     --surface-soft: #153a34;
     --text-main: #f0fdfa;
     --text-secondary: #9cc8be;
