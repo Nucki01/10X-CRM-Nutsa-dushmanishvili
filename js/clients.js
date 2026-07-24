@@ -304,38 +304,26 @@ async function handleClientFormSubmit(event) {
         submitButton.disabled = false;
     }
 }
-
-// Deletes a client after user confirmation
-async function handleDeleteClient(client) {
-    const deletionWasConfirmed =
-        window.confirm(
-            "Delete this client? This cannot be undone."
-        );
+function handleDeleteClient(client) {
+    const deletionWasConfirmed = window.confirm(
+        "Delete this client? This cannot be undone."
+    );
 
     if (!deletionWasConfirmed) {
         return;
     }
 
-    try {
-        await deleteClientOnApi(client.id);
+    clients = clients.filter(function (savedClient) {
+        return savedClient.id !== client.id;
+    });
 
-        clients = clients.filter(function (savedClient) {
-            return savedClient.id !== client.id;
-        });
+    saveClients(clients);
+    refreshVisibleClients();
 
-        saveClients(clients);
-        refreshVisibleClients();
-
-        showClientToast(
-            "Client deleted",
-            "success"
-        );
-    } catch (error) {
-        showClientToast(
-            error.message,
-            "error"
-        );
-    }
+    showClientToast(
+        "Client deleted",
+        "success"
+    );
 }
 
 // Displays all notes saved for one client
