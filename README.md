@@ -1,7 +1,9 @@
 # 10X CRM
 
 ## Demo video
-in project you can also see small 4 minute Demo video, showing everything(No audio)
+you can view Demo video on Youtube. it.s short 4 minute video with NO AUDIO
+
+https://youtu.be/Sldv1SNEvWA
 
 ## Live Demo
 
