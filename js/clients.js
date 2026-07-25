@@ -397,7 +397,7 @@ function openClientDetails(client) {
 
     document.getElementById(
         "detailsStatus"
-    ).textContent = client.status;
+    ).value = client.status;
 
     document.getElementById(
         "detailsDealValue"
@@ -415,6 +415,27 @@ function openClientDetails(client) {
     document.getElementById(
         "clientDetailsModal"
     ).classList.remove("hidden");
+}
+
+// Saves a new status for the selected client
+function handleClientStatusChange(event) {
+    const selectedClient = clients.find(function (client) {
+        return client.id === selectedClientId;
+    });
+
+    if (selectedClient === undefined) {
+        return;
+    }
+
+    selectedClient.status = event.target.value;
+
+    saveClients(clients);
+    refreshVisibleClients();
+
+    showClientToast(
+        "Client status updated",
+        "success"
+    );
 }
 
 // Closes the client details modal
@@ -535,6 +556,12 @@ async function initializeClientsPage() {
     const closeDetailsButton = document.getElementById("closeDetailsButton");
 
     closeDetailsButton.addEventListener("click",closeClientDetails);
+    const detailsStatus = document.getElementById("detailsStatus");
+
+    detailsStatus.addEventListener(
+        "change",
+        handleClientStatusChange
+    );
 
     const clientModal = document.getElementById("clientModal");
 
