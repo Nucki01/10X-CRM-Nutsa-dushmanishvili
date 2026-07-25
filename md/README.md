@@ -1,8 +1,5 @@
 # 10X CRM
 
-## Demo video
-in project you can also see small 4 minute Demo video, showing everything(No audio)
-
 ## Live Demo
 
 [Open the live project]
