@@ -1,5 +1,10 @@
 # 10X CRM
 
+## Demo video
+you can view Demo video on Youtube. it.s short 4 minute video with NO AUDIO
+
+https://youtu.be/Sldv1SNEvWA
+
 ## Live Demo
 
 [Open the live project]
